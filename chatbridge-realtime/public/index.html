@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatBridge - Real-time Chat Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+    <div class="chat-container">
+        <!-- Login Screen -->
+        <div id="loginScreen" class="login-screen">
+            <div class="login-form">
+                <h1><i class="fa fa-comments"></i> ChatBridge</h1>
+                <p>Connect with people in real-time</p>
+                <form id="loginForm">
+                    <input type="text" id="usernameInput" placeholder="Enter your username" required maxlength="20">
+                    <select id="roomSelect">
+                        <option value="general">General</option>
+                        <option value="technology">Technology</option>
+                        <option value="random">Random</option>
+                        <option value="gaming">Gaming</option>
+                    </select>
+                    <button type="submit"><i class="fa fa-sign-in"></i> Join Chat</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Main Chat Interface -->
+        <div id="chatInterface" class="chat-interface" style="display: none;">
+            <!-- Header -->
+            <header class="chat-header">
+                <div class="header-left">
+                    <h2><i class="fa fa-comments"></i> ChatBridge</h2>
+                    <span id="currentRoom" class="current-room">General</span>
+                </div>
+                <div class="header-right">
+                    <button id="toggleUsers" class="btn-icon" title="Toggle Users List">
+                        <i class="fa fa-users"></i>
+                    </button>
+                    <button id="leaveChat" class="btn-icon" title="Leave Chat">
+                        <i class="fa fa-sign-out"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="chat-main">
+                <!-- Sidebar -->
+                <aside id="sidebar" class="sidebar">
+                    <div class="sidebar-section">
+                        <h3><i class="fa fa-hashtag"></i> Rooms</h3>
+                        <div class="room-list">
+                            <div class="room-item active" data-room="general">
+                                <i class="fa fa-hashtag"></i> General
+                            </div>
+                            <div class="room-item" data-room="technology">
+                                <i class="fa fa-code"></i> Technology
+                            </div>
+                            <div class="room-item" data-room="random">
+                                <i class="fa fa-random"></i> Random
+                            </div>
+                            <div class="room-item" data-room="gaming">
+                                <i class="fa fa-gamepad"></i> Gaming
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <h3><i class="fa fa-users"></i> Online Users</h3>
+                        <div id="usersList" class="users-list">
+                            <!-- Users will be populated here -->
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Chat Area -->
+                <main class="chat-area">
+                    <div id="messagesContainer" class="messages-container">
+                        <!-- Messages will be populated here -->
+                    </div>
+
+                    <div id="typingIndicator" class="typing-indicator" style="display: none;">
+                        <span id="typingText"></span>
+                    </div>
+
+                    <div class="message-input-container">
+                        <div class="input-wrapper">
+                            <input type="text" id="messageInput" placeholder="Type your message..." maxlength="500">
+                            <button id="sendButton" type="button">
+                                <i class="fa fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- Private Message Modal -->
+    <div id="privateMessageModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fa fa-envelope"></i> Private Message</h3>
+                <button id="closeModal" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="privateRecipient" placeholder="Username" readonly>
+                <textarea id="privateMessage" placeholder="Type your private message..."></textarea>
+            </div>
+            <div class="modal-footer">
+                <button id="sendPrivateMessage" class="btn-primary">Send</button>
+                <button id="cancelPrivateMessage" class="btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
