@@ -206,3 +206,4 @@ server.listen(PORT, () => {
     console.log(`ChatBridge server running on port ${PORT}`);
     console.log(`Visit http://localhost:${PORT} to start chatting`);
 });
+// Performance monitoring
