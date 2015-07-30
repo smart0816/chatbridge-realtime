@@ -313,3 +313,4 @@ class ChatBridge {
 document.addEventListener('DOMContentLoaded', () => {
     window.chatBridge = new ChatBridge();
 });
+// User status indicators
